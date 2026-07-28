@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Нозанин 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ========================
+   CSS Variables & Reset
+   ======================== */
+:root {
+  --pink-1: #e91e63;
+  --pink-2: #ff4081;
+  --pink-3: #ffb6c1;
+  --pink-4: #fff0f5;
+  --text-dark: #4a1a2e;
+  --text-mid: #6a3a4e;
+  --text-light: #8a5a6e;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --shadow: 0 8px 32px rgba(233, 30, 99, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec, #ffd1dc);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-dark);
+}
+
+/* ========================
+   Animated Background
+   ======================== */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========================
+   Screens
+   ======================== */
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.95); }
+}
+
+.screen.leaving {
+  animation: fadeOut 0.35s ease-in forwards;
+}
+
+/* ========================
+   Glass Card
+   ======================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 28px 22px;
+  box-shadow: var(--shadow);
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ========================
+   Heart Photo — MAX QUALITY
+   ======================== */
+.heart-photo {
+  width: 180px; height: 180px;
+  margin: 0 auto 18px;
+  position: relative;
+  filter: drop-shadow(0 10px 28px rgba(233,30,99,.35));
+  animation: floatPhoto 3s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.heart-photo:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.heart-photo .pic {
+  width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center 15%;
+  clip-path: path('M90 170C90 170 14 112 14 55C14 24 38 4 66 4C82 4 90 15 90 15C90 15 98 4 114 4C142 4 166 24 166 55C166 112 90 170 90 170Z');
+  /* MAX QUALITY ENHANCEMENTS */
+  filter: contrast(1.2) saturate(1.25) brightness(1.08) drop-shadow(0 0 12px rgba(233,30,99,0.25));
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transition: filter 0.3s ease;
+}
+
+.heart-photo:hover .pic {
+  filter: contrast(1.3) saturate(1.35) brightness(1.12) drop-shadow(0 0 20px rgba(233,30,99,0.4));
+}
+
+/* Outer glow ring */
+.heart-photo::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background: linear-gradient(135deg, rgba(233,30,99,0.3), rgba(255,64,129,0.15), rgba(233,30,99,0.3));
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(8px);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.heart-photo::after {
+  content: '💖';
+  position: absolute;
+  bottom: -2px; right: 12px;
+  font-size: 24px;
+  animation: pulseHeart 1.4s infinite;
+  filter: drop-shadow(0 2px 4px rgba(233,30,99,0.4));
+}
+
+@keyframes floatPhoto {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* ========================
+   Typography & Emojis
+   ======================== */
+.cat-emoji {
+  font-size: 80px;
+  margin: 6px 0;
+  line-height: 1;
+  display: inline-block;
+}
+
+.bounce { animation: bounce 2.2s infinite; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.pulse { animation: pulseScale 1.6s infinite; }
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.question {
+  font-family: 'Pacifico', cursive;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* ========================
+   Buttons — YES GROWS / NO SHRINKS
+   ======================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(233,30,99,.35);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover {
+  transform: scale(1.06) translateY(-3px);
+  box-shadow: 0 10px 30px rgba(233,30,99,.45);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.btn-primary:active::after {
+  width: 300px; height: 300px;
+}
+
+.btn-no {
+  background: rgba(255,255,255,0.7);
+  color: #aaa;
+  border: 2px solid #ddd;
+  border-radius: 999px;
+  padding: 11px 28px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Button row with space between */
+.btn-row {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  position: relative;
+  width: 100%;
+  padding: 0 4px;
+}
+
+/* ========================
+   Message Card (Letter)
+   ======================== */
+.letter-card {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 14px 0;
+  text-align: left;
+  border-left: 4px solid var(--pink-1);
+  position: relative;
+}
+
+.letter-card p {
+  font-size: 14.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-style: italic;
+  min-height: 80px;
+}
+
+.letter-card .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--pink-1);
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.letter-card .signature {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--pink-1);
+  font-weight: 700;
+}
+
+/* ========================
+   Inputs
+   ======================== */
+.input-group {
+  text-align: left;
+  margin-top: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  font-family: 'Nunito', sans-serif;
+  padding: 12px 16px;
+  border: 2px solid rgba(233,30,99,.18);
+  border-radius: 14px;
+  background: rgba(255,255,255,.65);
+  color: var(--text-dark);
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--pink-1);
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 0 4px rgba(233,30,99,.1);
+}
+
+/* ========================
+   Food Grid
+   ======================== */
+.food-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.food-item {
+  background: rgba(255,255,255,0.6);
+  border: 2.5px solid rgba(233,30,99,.15);
+  border-radius: 18px;
+  padding: 16px 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  font-size: 44px;
+  backdrop-filter: blur(8px);
+}
+
+.food-item:hover {
+  transform: scale(1.06) translateY(-4px);
+  box-shadow: 0 10px 28px rgba(233,30,99,.15);
+  border-color: var(--pink-2);
+}
+
+.food-item.selected {
+  border-color: var(--pink-1);
+  background: rgba(255,64,129,.08);
+  box-shadow: 0 8px 24px rgba(233,30,99,.2);
+  transform: scale(1.04);
+}
+
+.food-item .check {
+  position: absolute;
+  top: 8px; right: 10px;
+  font-size: 18px;
+  animation: checkPulse 1.3s infinite;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.food-item.selected .check { opacity: 1; }
+
+@keyframes checkPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.food-label {
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* ========================
+   Dots Progress
+   ======================== */
+.dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(200,150,170,.35);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dot.active {
+  background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(233,30,99,.35);
+}
+
+/* ========================
+   Final Screen
+   ======================== */
+.final-name {
+  font-family: 'Pacifico', cursive;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.final-text {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.countdown-box {
+  background: rgba(255,255,255,0.5);
+  border-radius: 16px;
+  padding: 14px;
+  margin: 16px 0 10px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  text-align: center;
+  min-width: 60px;
+}
+
+.countdown-item .num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--pink-1);
+  display: block;
+  line-height: 1;
+}
+
+.countdown-item .lbl {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.share-btn {
+  background: rgba(255,255,255,0.5);
+  border: 2px solid rgba(233,30,99,.2);
+  color: var(--pink-1);
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+  backdrop-filter: blur(8px);
+}
+
+.share-btn:hover {
+  background: rgba(233,30,99,.08);
+  border-color: var(--pink-1);
+  transform: translateY(-2px);
+}
+
+.share-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--text-dark);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.share-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========================
+   Confetti
+   ======================== */
+.confetti-piece {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  will-change: transform, opacity;
+}
+
+/* ========================
+   Music Toggle
+   ======================== */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+
+.music-toggle:hover { transform: scale(1.1); }
+.music-toggle.playing { animation: spin 3s linear infinite; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================
+   Responsive
+   ======================== */
+@media (max-width: 480px) {
+  .heart-photo { width: 150px; height: 150px; }
+  .question { font-size: 20px; }
+  .glass-card { padding: 22px 16px; }
+  .cat-emoji { font-size: 68px; }
+  .food-item { font-size: 38px; padding: 14px 8px; }
+  .btn-row { gap: 10px; }
+}
+
+@media (max-height: 700px) {
+  .screen { padding: 12px 14px; }
+  .heart-photo { width: 130px; height: 130px; margin-bottom: 10px; }
+  .cat-emoji { font-size: 60px; }
+}
+
+/* ========================
+   Utility
+   ======================== */
+.hidden { display: none !important; }
+.w-full { width: 100%; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Music Toggle -->
+<div class="music-toggle" id="musicToggle" onclick="toggleMusic()" title="Музыка">🎵</div>
+
+<!-- Audio (hidden, placeholder for user to add own file) -->
+<audio id="bgMusic" loop>
+  <!-- User can place their romantic track here -->
+</audio>
+
+<!-- ========================
+     SCREEN 1: Invitation
+     ======================== -->
+<div class="screen active" id="screen1">
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="heart-photo">
+    <div class="pic" id="photo1" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDADUlKC8oITUvKy88OTU/UIVXUElJUKN1e2GFwarLyL6qurfV8P//1eL/5re6////////////zv//////////////2wBDATk8PFBGUJ1XV53/3Lrc////////////////////////////////////////////////////////////////////wAARCABrAFADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAQIDBAAF/8QAKxAAAQQBBAIBAwMFAAAAAAAAAQACAxEhBBIxQSJRgRMyYQVxkRRSYqHB/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABkRAQEBAQEBAAAAAAAAAAAAAAABEQIhMf/aAAwDAQACEQMRAD8A3lC0SlWmVGlMo2n3ilLFlOlc4NCBkHQU3HdykhrnyE4CkU1IELpEKuXLlUaSgiR+UKXNQXI0upVC0uITUoSztY4NFuP4RVKQpJ/VRg7XAg+yFXkYV0TpdSekKV1GikC30iheVzaKuRU5ZK8RyU0k1m1OpIdsjNeyhpg3kkbis0oc2UtcPJbYWt8XbzVYBKX43HTta+MgkX0l0Um5mw8t4RkjdbjuG09UsUUhZLuHtOfh1HqkIUqN2vYHDgi0AKKuuZlyKV7gxpJWVxOZ+1tA0UmmYTcjs+lB7i94HZNLe1oa0AcBGr5MeZ+oAM1IcOwCmbZox1sOa5pS1792pcP7cKml0rpGhxeWtPQWqc3D6qcCPY0+R9LEz7gvZigijHi0fuVz4YpPuYL91lSeFuuhaWQsaeQFRC8LuUZFZtXvsGvH8JpJxs8HDcpt1RN3nH8LOtRmFl4pXdqnRNzkBO4AuuqJWHVEulEbcn/q1Cliik1MhIzZyV6wAijDW9BSjDdPCBwAMn2UrHucSSHBvW7lEaWGwgSgw9IuwgBNZU3SbZauv2TlZp6Y8H2pVTbHmnSY7oZVooGXZc93wqfUA4jamE3+P8KUEsaGk+a83Rlp1he/PJC3zTXE4AHIXmad2yayMKwepKA4kOHykAIsl12mLC1gBNkJQVQ7TlVOchQHIVmHxCIAFcpZGMkZtI5VSlI9II/SHZI+E4ib04/KcOO45TLKk+lYNn/S8qaJ0M1HvIK9msLNqI2udbmgm2hagocsafYCkeVeRRcgAKrGfFw9FQ7V4e/hA91yuxaAy9QJNnKI/9k=')"></div>
+  </div>
+
+  <div class="cat-emoji bounce">🐱💕</div>
+
+  <div class="glass-card">
+    <div class="question">Нозанин, пойдём со мной<br>на свидание? 💕</div>
+    <div class="subtitle" id="attemptText">Попробуй нажать «Нет»... если хватит смелости 😼</div>
+    <div class="btn-row" id="btnRow1">
+      <button class="btn-primary" id="yesBtn" onclick="goToScreen(2); launchConfetti();">Да, конечно!</button>
+      <button class="btn-no" id="noBtn" onmouseenter="escapeNoBtn()" ontouchstart="escapeNoBtn(event)">Нет</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================
+     SCREEN 2: Confirmation
+     ======================== -->
+<div class="screen" id="screen2">
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="cat-emoji pulse">😻✨</div>
+
+  <div class="glass-card">
+    <div class="question">Ты точно согласна, Нозанин?<br>Я не верю своим глазам... 🥺</div>
+    <div class="subtitle">Я уже представляю, как прекрасно проведём время вместе</div>
+    <button class="btn-primary" style="margin-top:16px" onclick="goToScreen(3)">Да, да, ДА! 💖</button>
+  </div>
+</div>
+
+<!-- ========================
+     SCREEN 3: Love Letter
+     ======================== -->
+<div class="screen" id="screen3">
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="heart-photo">
+    <div class="pic" id="photo3" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDADUlKC8oITUvKy88OTU/UIVXUElJUKN1e2GFwarLyL6qurfV8P//1eL/5re6////////////zv//////////////2wBDATk8PFBGUJ1XV53/3Lrc////////////////////////////////////////////////////////////////////wAARCABrAFADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAQIDBAAF/8QAKxAAAQQBBAIBAwMFAAAAAAAAAQACAxEhBBIxQSJRgRMyYQVxkRRSYqHB/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABkRAQEBAQEBAAAAAAAAAAAAAAABEQIhMf/aAAwDAQACEQMRAD8A3lC0SlWmVGlMo2n3ilLFlOlc4NCBkHQU3HdykhrnyE4CkU1IELpEKuXLlUaSgiR+UKXNQXI0upVC0uITUoSztY4NFuP4RVKQpJ/VRg7XAg+yFXkYV0TpdSekKV1GikC30iheVzaKuRU5ZK8RyU0k1m1OpIdsjNeyhpg3kkbis0oc2UtcPJbYWt8XbzVYBKX43HTta+MgkX0l0Um5mw8t4RkjdbjuG09UsUUhZLuHtOfh1HqkIUqN2vYHDgi0AKKuuZlyKV7gxpJWVxOZ+1tA0UmmYTcjs+lB7i94HZNLe1oa0AcBGr5MeZ+oAM1IcOwCmbZox1sOa5pS1792pcP7cKml0rpGhxeWtPQWqc3D6qcCPY0+R9LEz7gvZigijHi0fuVz4YpPuYL91lSeFuuhaWQsaeQFRC8LuUZFZtXvsGvH8JpJxs8HDcpt1RN3nH8LOtRmFl4pXdqnRNzkBO4AuuqJWHVEulEbcn/q1Cliik1MhIzZyV6wAijDW9BSjDdPCBwAMn2UrHucSSHBvW7lEaWGwgSgw9IuwgBNZU3SbZauv2TlZp6Y8H2pVTbHmnSY7oZVooGXZc93wqfUA4jamE3+P8KUEsaGk+a83Rlp1he/PJC3zTXE4AHIXmad2yayMKwepKA4kOHykAIsl12mLC1gBNkJQVQ7TlVOchQHIVmHxCIAFcpZGMkZtI5VSlI9II/SHZI+E4ib04/KcOO45TLKk+lYNn/S8qaJ0M1HvIK9msLNqI2udbmgm2hagocsafYCkeVeRRcgAKrGfFw9FQ7V4e/hA91yuxaAy9QJNnKI/9k=')"></div>
+  </div>
+
+  <div class="cat-emoji bounce">💌🐱</div>
+
+  <div class="glass-card">
+    <div class="question">💌 Послание для Нозанин</div>
+    <div class="letter-card">
+      <p id="typewriterText"><span class="cursor"></span></p>
+      <span class="signature">— Твой поклонник 💕</span>
+    </div>
+    <button class="btn-primary" id="letterNextBtn" style="margin-top:12px" onclick="goToScreen(4)" disabled>Далее →</button>
+  </div>
+</div>
+
+<!-- ========================
+     SCREEN 4: Date & Time
+     ======================== -->
+<div class="screen" id="screen4">
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="cat-emoji pulse">📅😽</div>
+
+  <div class="glass-card">
+    <div class="question">Нозанин, когда ты свободна? 📅</div>
+
+    <div class="input-group">
+      <label for="dateInput">Дата свидания</label>
+      <input type="date" id="dateInput" value="2026-08-05">
+    </div>
+
+    <div class="input-group">
+      <label for="timeInput">Время встречи</label>
+      <input type="time" id="timeInput" value="17:20">
+    </div>
+
+    <button class="btn-primary" style="margin-top:16px" onclick="goToScreen(5)">Выбери дату 💕</button>
+  </div>
+</div>
+
+<!-- ========================
+     SCREEN 5: Food Choice
+     ======================== -->
+<div class="screen" id="screen5">
+  <div class="dots">
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+  </div>
+
+  <div class="question" style="margin-bottom:4px">Что бы ты хотела, Нозанин? 🍽️</div>
+  <div class="subtitle" style="margin-bottom:12px">Выбери, что тебе в кайф — я всё организую</div>
+
+  <div class="food-grid">
+    <div class="food-item" onclick="selectFood(this, 'пиццу')">
+      <div class="check">❤️</div>
+      🍕
+      <div class="food-label">Пицца</div>
+    </div>
+    <div class="food-item" onclick="selectFood(this, 'суши')">
+      <div class="check">❤️</div>
+      🍣
+      <div class="food-label">Суши</div>
+    </div>
+    <div class="food-item" onclick="selectFood(this, 'бургер')">
+      <div class="check">❤️</div>
+      🍔
+      <div class="food-label">Бургер</div>
+    </div>
+    <div class="food-item" onclick="selectFood(this, 'пасту')">
+      <div class="check">❤️</div>
+      🍝
+      <div class="food-label">Паста</div>
+    </div>
+    <div class="food-item" onclick="selectFood(this, 'роллы')">
+      <div class="check">❤️</div>
+      🥡
+      <div class="food-label">Роллы</div>
+    </div>
+    <div class="food-item" onclick="selectFood(this, 'рамен')">
+      <div class="check">❤️</div>
+      🍜
+      <div class="food-label">Рамен</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="foodBtn" style="margin-top:18px" disabled onclick="goToScreen(6)">Продолжить →</button>
+</div>
+
+<!-- ========================
+     SCREEN 6: Final
+     ======================== -->
+<div class="screen" id="screen6">
+  <div class="heart-photo">
+    <div class="pic" id="photo6" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDADUlKC8oITUvKy88OTU/UIVXUElJUKN1e2GFwarLyL6qurfV8P//1eL/5re6////////////zv//////////////2wBDATk8PFBGUJ1XV53/3Lrc////////////////////////////////////////////////////////////////////wAARCABrAFADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAQIDBAAF/8QAKxAAAQQBBAIBAwMFAAAAAAAAAQACAxEhBBIxQSJRgRMyYQVxkRRSYqHB/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABkRAQEBAQEBAAAAAAAAAAAAAAABEQIhMf/aAAwDAQACEQMRAD8A3lC0SlWmVGlMo2n3ilLFlOlc4NCBkHQU3HdykhrnyE4CkU1IELpEKuXLlUaSgiR+UKXNQXI0upVC0uITUoSztY4NFuP4RVKQpJ/VRg7XAg+yFXkYV0TpdSekKV1GikC30iheVzaKuRU5ZK8RyU0k1m1OpIdsjNeyhpg3kkbis0oc2UtcPJbYWt8XbzVYBKX43HTta+MgkX0l0Um5mw8t4RkjdbjuG09UsUUhZLuHtOfh1HqkIUqN2vYHDgi0AKKuuZlyKV7gxpJWVxOZ+1tA0UmmYTcjs+lB7i94HZNLe1oa0AcBGr5MeZ+oAM1IcOwCmbZox1sOa5pS1792pcP7cKml0rpGhxeWtPQWqc3D6qcCPY0+R9LEz7gvZigijHi0fuVz4YpPuYL91lSeFuuhaWQsaeQFRC8LuUZFZtXvsGvH8JpJxs8HDcpt1RN3nH8LOtRmFl4pXdqnRNzkBO4AuuqJWHVEulEbcn/q1Cliik1MhIzZyV6wAijDW9BSjDdPCBwAMn2UrHucSSHBvW7lEaWGwgSgw9IuwgBNZU3SbZauv2TlZp6Y8H2pVTbHmnSY7oZVooGXZc93wqfUA4jamE3+P8KUEsaGk+a83Rlp1he/PJC3zTXE4AHIXmad2yayMKwepKA4kOHykAIsl12mLC1gBNkJQVQ7TlVOchQHIVmHxCIAFcpZGMkZtI5VSlI9II/SHZI+E4ib04/KcOO45TLKk+lYNn/S8qaJ0M1HvIK9msLNqI2udbmgm2hagocsafYCkeVeRRcgAKrGfFw9FQ7V4e/hA91yuxaAy9QJNnKI/9k=')"></div>
+  </div>
+
+  <div class="cat-emoji bounce">🥰🐱💖</div>
+
+  <div class="glass-card">
+    <div class="final-name">Нозанин 💕</div>
+    <div class="final-text" id="finalText">
+      Я так счастлив, что ты согласилась!<br>
+      Буду ждать тебя <b>5 августа 2026 г.</b> в <b>17:20</b> —<br>
+      приеду за тобой, и мы прекрасно проведём время!
+    </div>
+
+    <div class="countdown-box" id="countdownBox">
+      <div class="countdown-item"><span class="num" id="cdDays">0</span><div class="lbl">дней</div></div>
+      <div class="countdown-item"><span class="num" id="cdHours">0</span><div class="lbl">часов</div></div>
+      <div class="countdown-item"><span class="num" id="cdMinutes">0</span><div class="lbl">минут</div></div>
+      <div class="countdown-item"><span class="num" id="cdSeconds">0</span><div class="lbl">секунд</div></div>
+    </div>
+
+    <div style="margin-top:14px; font-size:32px; letter-spacing:6px">🚗💨💖🐱</div>
+
+    <button class="share-btn" onclick="shareInvite()">📋 Скопировать приглашение</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="share-toast" id="shareToast">Приглашение скопировано! 💕</div>
+
+<script>
+// ========================
+// State
+// ========================
+let currentScreen = 1;
+let selectedFood = null;
+let typewriterDone = false;
+let noAttempts = 0;
+
+// ========================
+// Init: restore progress
+// ========================
+document.addEventListener('DOMContentLoaded', () => {
+  initBackground();
+
+  const saved = localStorage.getItem('nozanin_screen');
+  if (saved) {
+    const s = parseInt(saved, 10);
+    if (s >= 1 && s <= 6) {
+      document.querySelectorAll('.screen').forEach(el => {
+        el.classList.remove('active');
+        el.style.animation = 'none';
+      });
+      const target = document.getElementById('screen' + s);
+      target.classList.add('active');
+      currentScreen = s;
+
+      if (s === 3) {
+        startTypewriter();
+      }
+      if (s === 6) {
+        updateFinalText();
+        startCountdown();
+      }
+    }
+  }
+
+  const savedFood = localStorage.getItem('nozanin_food');
+  if (savedFood) {
+    selectedFood = savedFood;
+    document.getElementById('foodBtn').disabled = false;
+  }
+});
+
+// ========================
+// Screen Navigation
+// ========================
+function goToScreen(n) {
+  if (n < 1 || n > 6) return;
+
+  const currentEl = document.getElementById('screen' + currentScreen);
+  const nextEl = document.getElementById('screen' + n);
+
+  currentEl.classList.add('leaving');
+
+  setTimeout(() => {
+    currentEl.classList.remove('active', 'leaving');
+    currentEl.style.animation = '';
+
+    nextEl.classList.add('active');
+    currentScreen = n;
+    localStorage.setItem('nozanin_screen', n);
+
+    if (n === 3) {
+      startTypewriter();
+    }
+    if (n === 6) {
+      updateFinalText();
+      startCountdown();
+    }
+  }, 350);
+}
+
+// ========================
+// No Button Escape + YES grows / NO shrinks
+// ========================
+const noPhrases = [
+  'Нет',
+  'Ну пожалуйста',
+  'Ты уверена?',
+  '😿',
+  'Но я же старался',
+  'Пожалуйста!',
+  'Нет?..',
+  '💔',
+  'Последний шанс',
+  'Я расстроюсь',
+  'Почему? 😢',
+  'Ну ладно...'
+];
+
+function escapeNoBtn(event) {
+  const btnNo = document.getElementById('noBtn');
+  const btnYes = document.getElementById('yesBtn');
+  const row = document.getElementById('btnRow1');
+  const attemptText = document.getElementById('attemptText');
+
+  noAttempts++;
+
+  // YES grows: scale + padding + font-size
+  const yesScale = 1 + (noAttempts * 0.12);
+  const yesPaddingH = 40 + (noAttempts * 8);
+  const yesPaddingV = 15 + (noAttempts * 4);
+  const yesFontSize = 16 + (noAttempts * 2);
+
+  btnYes.style.transform = `scale(${Math.min(yesScale, 1.8)})`;
+  btnYes.style.padding = `${Math.min(yesPaddingV, 40)}px ${Math.min(yesPaddingH, 80)}px`;
+  btnYes.style.fontSize = `${Math.min(yesFontSize, 28)}px`;
+
+  // NO shrinks: scale + padding + font-size + opacity
+  const noScale = Math.max(1 - (noAttempts * 0.12), 0.3);
+  const noPaddingH = Math.max(28 - (noAttempts * 4), 4);
+  const noPaddingV = Math.max(11 - (noAttempts * 2), 2);
+  const noFontSize = Math.max(14 - (noAttempts * 1.5), 6);
+  const noOpacity = Math.max(1 - (noAttempts * 0.08), 0.3);
+
+  btnNo.style.transform = `scale(${noScale}) rotate(${(Math.random() - 0.5) * 25}deg)`;
+  btnNo.style.padding = `${noPaddingV}px ${noPaddingH}px`;
+  btnNo.style.fontSize = `${noFontSize}px`;
+  btnNo.style.opacity = noOpacity;
+
+  // Change text
+  const phraseIndex = Math.min(noAttempts - 1, noPhrases.length - 1);
+  btnNo.textContent = noPhrases[phraseIndex];
+
+  // Update subtitle with attempt count
+  const funnyTexts = [
+    'Попробуй нажать «Нет»... если хватит смелости 😼',
+    'Ой, промахнулась? Ещё разок! 😏',
+    'Кнопка «Да» уже заметно выросла... 🤭',
+    '«Нет» тает на глазах! 💕',
+    'Сдавайся, Нозанин — «Да» побеждает! 🥰',
+    'Это была попытка №' + noAttempts + '... и снова мимо! 😹',
+    '«Нет» почти исчезло... а «Да» огромное! 💖',
+    'Похоже, судьба решила за тебя 😽',
+    'Даже кнопка знает правильный ответ! 💘',
+    '«Нет»? Я уже не вижу «Нет»... 🤔',
+    'Осталось только одна огромная кнопка «Да»! 🎉',
+    'Ну всё, «Нет» больше нет. Только «Да»! 💕'
+  ];
+  const textIndex = Math.min(noAttempts - 1, funnyTexts.length - 1);
+  attemptText.textContent = funnyTexts[textIndex];
+  attemptText.style.color = '#e91e63';
+  attemptText.style.fontWeight = '700';
+
+  // If NO gets too small, make it run away within the row
+  if (noAttempts >= 6) {
+    const rowRect = row.getBoundingClientRect();
+    const maxLeft = rowRect.width - btnNo.offsetWidth - 8;
+    const maxTop = rowRect.height - btnNo.offsetHeight - 4;
+    btnNo.style.position = 'absolute';
+    btnNo.style.left = (Math.random() * maxLeft) + 'px';
+    btnNo.style.top = (Math.random() * maxTop) + 'px';
+  }
+
+  if (event) event.preventDefault();
+}
+
+// ========================
+// Confetti
+// ========================
+function launchConfetti() {
+  const colors = ['#ff6b8a', '#ffb6c1', '#e91e63', '#ff4081', '#ffcc33', '#88cc44', '#ff99cc', '#ff77aa'];
+  const shapes = ['❤', '💕', '💖', '🎉', '✨', '🐱', '🌸', '💗'];
+
+  for (let i = 0; i < 55; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    const size = 16 + Math.random() * 22;
+    el.style.cssText = `
+      font-size: ${size}px;
+      left: 50%;
+      top: 50%;
+      color: ${colors[Math.floor(Math.random() * colors.length)]};
+    `;
+    el.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 140 + Math.random() * 320;
+    const rotation = Math.random() * 720;
+
+    el.animate([
+      { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) rotate(${rotation}deg) scale(0.2)`, opacity: 0 }
+    ], {
+      duration: 1000 + Math.random() * 600,
+      easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+      fill: 'forwards'
+    });
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1800);
+  }
+}
+
+// ========================
+// Typewriter Effect
+// ========================
+const letterText = 'Нозанин, каждый день с тобой — это маленькое чудо. Твоя улыбка освещает всё вокруг, а твой смех — моя любимая мелодия. Я хочу, чтобы наше свидание стало началом чего-то невероятно прекрасного...';
+let twIndex = 0;
+let twInterval = null;
+
+function startTypewriter() {
+  const container = document.getElementById('typewriterText');
+  const nextBtn = document.getElementById('letterNextBtn');
+
+  if (typewriterDone) {
+    container.innerHTML = letterText + '<span class="cursor"></span>';
+    nextBtn.disabled = false;
+    return;
+  }
+
+  container.innerHTML = '<span class="cursor"></span>';
+  twIndex = 0;
+  nextBtn.disabled = true;
+
+  twInterval = setInterval(() => {
+    if (twIndex < letterText.length) {
+      container.innerHTML = letterText.substring(0, twIndex + 1) + '<span class="cursor"></span>';
+      twIndex++;
+    } else {
+      clearInterval(twInterval);
+      typewriterDone = true;
+      nextBtn.disabled = false;
+    }
+  }, 45);
+}
+
+// ========================
+// Food Selection
+// ========================
+function selectFood(element, foodName) {
+  document.querySelectorAll('.food-item').forEach(item => item.classList.remove('selected'));
+  element.classList.add('selected');
+  selectedFood = foodName;
+  localStorage.setItem('nozanin_food', foodName);
+  document.getElementById('foodBtn').disabled = false;
+}
+
+// ========================
+// Final Screen Logic
+// ========================
+function updateFinalText() {
+  const dateVal = document.getElementById('dateInput').value;
+  const timeVal = document.getElementById('timeInput').value;
+
+  if (!dateVal || !timeVal) return;
+
+  const [year, month, day] = dateVal.split('-');
+  const foodText = selectedFood ? `<br>И мы пойдём есть <b>${selectedFood}</b>! 🍽️` : '';
+
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const monthName = months[parseInt(month, 10) - 1];
+
+  document.getElementById('finalText').innerHTML = 
+    `Я так счастлив, что ты согласилась, Нозанин!<br>` +
+    `Буду ждать тебя <b>${parseInt(day,10)} ${monthName} ${year} г.</b> в <b>${timeVal}</b> —<br>` +
+    `приеду за тобой, и мы проведём время вместе!${foodText}`;
+}
+
+let countdownInterval = null;
+
+function startCountdown() {
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  const dateVal = document.getElementById('dateInput').value;
+  const timeVal = document.getElementById('timeInput').value;
+  if (!dateVal || !timeVal) return;
+
+  const targetDate = new Date(dateVal + 'T' + timeVal);
+
+  function update() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '0';
+      document.getElementById('cdHours').textContent = '0';
+      document.getElementById('cdMinutes').textContent = '0';
+      document.getElementById('cdSeconds').textContent = '0';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cdDays').textContent = days;
+    document.getElementById('cdHours').textContent = hours;
+    document.getElementById('cdMinutes').textContent = minutes;
+    document.getElementById('cdSeconds').textContent = seconds;
+  }
+
+  update();
+  countdownInterval = setInterval(update, 1000);
+}
+
+// ========================
+// Share / Copy
+// ========================
+function shareInvite() {
+  const dateVal = document.getElementById('dateInput').value;
+  const timeVal = document.getElementById('timeInput').value;
+  const [year, month, day] = dateVal.split('-');
+  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const monthName = months[parseInt(month, 10) - 1];
+  const foodText = selectedFood ? ` И мы пойдём есть ${selectedFood}!` : '';
+
+  const text = `💕 Приглашение на свидание! 💕\n\n` +
+    `Привет, Нозанин! Ты согласилась пойти со мной на свидание 🥰\n` +
+    `📅 Дата: ${parseInt(day,10)} ${monthName} ${year} г.\n` +
+    `⏰ Время: ${timeVal}\n` +
+    `${foodText}\n\n` +
+    `Буду ждать тебя! 🚗💨💖`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('shareToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }).catch(() => {
+    const toast = document.getElementById('shareToast');
+    toast.textContent = 'Не удалось скопировать 😅';
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => { toast.textContent = 'Приглашение скопировано! 💕'; }, 300);
+    }, 2500);
+  });
+}
+
+// ========================
+// Music Toggle (placeholder)
+// ========================
+let musicPlaying = false;
+function toggleMusic() {
+  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicToggle');
+
+  if (!audio.src) {
+    musicPlaying = !musicPlaying;
+    btn.classList.toggle('playing', musicPlaying);
+    btn.textContent = musicPlaying ? '🎶' : '🎵';
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(() => {});
+    musicPlaying = true;
+    btn.classList.add('playing');
+    btn.textContent = '🎶';
+  } else {
+    audio.pause();
+    musicPlaying = false;
+    btn.classList.remove('playing');
+    btn.textContent = '🎵';
+  }
+}
+
+// ========================
+// Animated Background (Canvas)
+// ========================
+function initBackground() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  const particles = [];
+  const particleCount = 35;
+  const symbols = ['❤', '💕', '💖', '✨', '💗', '🌸'];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = 12 + Math.random() * 18;
+      this.speedY = 0.3 + Math.random() * 0.7;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.opacity = 0.15 + Math.random() * 0.25;
+      this.symbol = symbols[Math.floor(Math.random() * symbols.length)];
+      this.wobble = Math.random() * Math.PI * 2;
+      this.wobbleSpeed = 0.01 + Math.random() * 0.02;
+    }
+
+    update() {
+      this.y -= this.speedY;
+      this.x += Math.sin(this.wobble) * 0.5 + this.speedX;
+      this.wobble += this.wobbleSpeed;
+
+      if (this.y < -40) {
+        this.y = height + 40;
+        this.x = Math.random() * width;
+      }
+      if (this.x < -40) this.x = width + 40;
+      if (this.x > width + 40) this.x = -40;
+    }
+
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      ctx.font = `${this.size}px serif`;
+      ctx.fillText(this.symbol, this.x, this.y);
+      ctx.restore();
+    }
+  }
+
+  resize();
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+  window.addEventListener('resize', resize);
+}
+</script>
+
+</body>
+</html>
